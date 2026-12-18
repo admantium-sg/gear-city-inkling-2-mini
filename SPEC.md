@@ -60,3 +60,47 @@ city looks like one consistent machine.
 - Open `index.html` in a browser; city renders and animates, day/night cycle
   progresses, vehicles/people/shops visible, night lights turn on.
 - No console errors.
+
+## Meshing rules (detail)
+- Gear profile: module-like tooth size, tooth height ~0.18 * pitch radius.
+- Meshing: two gears with pitch radii r_a and r_b; distance = r_a + r_b;
+  ω_b = -ω_a * r_a / r_b. Phase: teeth aligned at the contact point.
+- Teeth count N = round(2 * PI * r / module); r = N * module / (2*PI).
+- Track "driver" gears with known ω; compute every meshing gear's ω from
+  meshing constraints. Speed sign flips across each mesh.
+
+## City layout (concrete plan)
+- Layer A — base ring: 7 large road gears (r 3–5, module ~0.5) around the
+  center, meshing into the center hub gear. Night "road" top.
+- Layer B — mid: smaller shop gears (r 1.5–2.5) orbiting above the base,
+  meshing horizontally with the base gears (offset axes? no — meshing gears
+  share a plane; instead mid layer gears rotate independently but are placed
+  above the base as "elevators"). To keep solid mechanics: mid layer gears
+  mesh with their OWN small partner gears only and translate vertically via a
+  sine-driven lift, with a rail/drum. Simpler: mid layer gears are carried by
+  vertical lift platforms whose vertical motion is driven by a giant master
+  gear slowly rotating, converting rotation into bobbing height.
+- Layer C — top tower gear: a tall central tower made of stacked gears that
+  slowly rotate; shops/club on top.
+
+## Component placement
+- Vehicles: drive on Layer A top surfaces, wheels follow radius profile.
+- People: loiter/walk along Layer B lift gears and down the center axis.
+- Shops: 5–7 small boxes with awnings on Layer A gear tops + Layer B lifts.
+- Nightlife: neon club sign on the central tower, string lights on shops,
+  street lamps on the base layer, dancing "disco" light beams at night.
+
+## Day/night implementation
+- Sky: gradient shader dome or large sphere with color lerp (zenith/horizon),
+  plus a procedural sun/moon sprite.
+- Sun: `THREE.DirectionalLight`, shadow casting (1024 map). At night swap to
+  moonlight (bluish, lower intensity).
+- Stars: points on a sphere, opacity ramps in at night.
+- Window/shop/lamp emissive materials: `emissiveIntensity` driven by
+  `nightFactor` (0 at noon, 1 at midnight) — smoothstep over the transition.
+- Neon signs: additive emissive planes + a subtle point light; visible
+  mostly at night.
+
+## Performance budget
+- Target 60fps on a mid-range GPU; keep draw calls < ~300, geometries shared,
+  no post-processing beyond fog + tone mapping (ACESFilmic).
