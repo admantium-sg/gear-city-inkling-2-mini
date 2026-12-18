@@ -2,6 +2,8 @@
 
 This repo contains a singlepage HTML app, rendered with local AI.
 
+![Gear City](gear_city.png)
+
 Inspiration: [Gear City Reddit](https://www.reddit.com/r/LocalLLaMA/comments/1yfl493/qwen435b_is_insane/)
 
 ## Technical specs
