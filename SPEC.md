@@ -104,3 +104,30 @@ city looks like one consistent machine.
 ## Performance budget
 - Target 60fps on a mid-range GPU; keep draw calls < ~300, geometries shared,
   no post-processing beyond fog + tone mapping (ACESFilmic).
+
+## Components — concrete
+- People: capsules with a head sphere + tiny legs, ~1.2 units tall; loiter
+  near edges, slowly walk along gear tops, some ride the lifts. Bobbing synced
+  to ground following.
+- Vehicles: box-ish car (body + cabin + 4 wheels) and a small bus; drive along
+  a given gear's top surface in the direction of rotation; wheels steer/roll.
+- Shops: box building + awning + emissive sign plane + window strips; on the
+  base ring tops and on the lifts.
+- Nightlife: neon "CLUB" marquee on the central tower, neon shop signs,
+  lamp posts on the base, light beams at night.
+
+## Layout map (concrete numbers)
+- Base ring plane y=0: center hub gear r=2 (N=16), 6 road gears r=3.5
+  (N=28) at compass points (except overlapping the tower), meshing with hub.
+- Tower at center: 3 gears (r=1.6, r=1.3, r=1.0) stacked at y=0.8/1.6/2.4,
+  meshing with each other, carrying the club on top at y≈3.4.
+- Lifts: 2 lift platforms each carrying a shop, driven by a pinion meshing
+  with a vertical rack on the tower's side; height oscillates ±1.5.
+- Vehicles: 3 cars + 1 bus on base gears. People: 8 scattered.
+
+## File plan (incremental)
+- `index.html`: shell, inlined three.js import map, styles, HUD.
+- `index.html` app module: gear factory, sky, lights, day/night, city build,
+  animation loop, controls.
+- Keep everything in ONE index.html; build step is manual copy/inline of
+  three.module.min.js.
