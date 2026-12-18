@@ -70,18 +70,18 @@ city looks like one consistent machine.
   meshing constraints. Speed sign flips across each mesh.
 
 ## City layout (concrete plan)
-- Layer A — base ring: 7 large road gears (r 3–5, module ~0.5) around the
-  center, meshing into the center hub gear. Night "road" top.
-- Layer B — mid: smaller shop gears (r 1.5–2.5) orbiting above the base,
-  meshing horizontally with the base gears (offset axes? no — meshing gears
-  share a plane; instead mid layer gears rotate independently but are placed
-  above the base as "elevators"). To keep solid mechanics: mid layer gears
-  mesh with their OWN small partner gears only and translate vertically via a
-  sine-driven lift, with a rail/drum. Simpler: mid layer gears are carried by
-  vertical lift platforms whose vertical motion is driven by a giant master
-  gear slowly rotating, converting rotation into bobbing height.
-- Layer C — top tower gear: a tall central tower made of stacked gears that
-  slowly rotate; shops/club on top.
+- Layer A — base ring: 7 large road gears (r 3–5, module ~0.5) in one plane
+  (y≈0) around a central hub gear, all meshing with the hub. Vehicles drive
+  along the flat tops — lateral motion from the meshing gear train.
+- Layer B — vertical lift gears (the "vertical motion" mechanic): each lift
+  is a small pinion (r ~0.8) meshing with a straight rack rail (a toothed
+  horizontal bar). Rotation of the pinion drives the rack laterally or the
+  lift vertically. To keep the geometry clean: pinions sit at the base and
+  drive a vertical rack alongside the central tower, carrying shop platforms
+  up and down — rotation → vertical translation.
+- Layer C — central tower: a stack of 3–4 gears (different sizes, pitched
+  angles) at the middle of the ring, rotating at different speeds (meshing
+  with the base ring) with the club/nightlife on top, plus the shop ring.
 
 ## Component placement
 - Vehicles: drive on Layer A top surfaces, wheels follow radius profile.
