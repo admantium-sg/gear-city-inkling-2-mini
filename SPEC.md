@@ -131,3 +131,33 @@ city looks like one consistent machine.
   animation loop, controls.
 - Keep everything in ONE index.html; build step is manual copy/inline of
   three.module.min.js.
+
+## New Features
+
+Twenty more features that would make Gear City even more exciting. Each is
+implemented in its own PR, one at a time.
+
+1. **Drifting clouds** — low-poly cloud puffs drifting slowly across the sky,
+   tinted by the time of day.
+2. **Flocks of birds** — a small flock of birds flying across the sky, wings
+   flapping.
+3. **Shooting star** — a rare, quick streak across the night sky.
+4. **Fireworks** — colorful bursts above the city at night.
+5. **Rising balloons** — colorful balloons floating up and drifting.
+6. **Disco ball** — a mirror-ball on the club with rotating light beams at
+   night.
+7. **Tower searchlight** — two sweeping beams from the tower mast at night.
+8. **Car headlights** — additive light cones at the front of every vehicle at
+   night.
+9. **Lamp flicker** — street lamps flicker occasionally.
+10. **Chimney smoke** — a plume of smoke rising from the club chimney.
+11. **Waving shop flags** — small flags fluttering on every shop.
+12. **Lift LED chase lights** — dots chasing around the lift platform edges.
+13. **Blinking beacons** — aviation beacons blinking on the tower and lifts.
+14. **"GEAR CITY" neon sign** — a lit neon sign on the tower, visible at night.
+15. **FPS counter** — a small live FPS readout in the HUD.
+16. **Camera reset** — a button to snap the camera back to the default view.
+17. **Ambient audio** — a toggle for a low gear rumble with occasional chimes.
+18. **Window flicker** — shop windows flicker randomly at night.
+19. **Moon craters** — cratered surface detail on the moon.
+20. **Twinkling stars** — star opacity/size gently pulsing at night.
