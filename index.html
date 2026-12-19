@@ -538,6 +538,19 @@ for (let i = 0; i < 5; i++) {
   scene.add(b);
 }
 
+// ---------- shooting star ----------
+const starGroup = new THREE.Group();
+const starHead = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false, transparent: true, opacity: 0 }));
+const starTrail = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.07, 9), new THREE.MeshBasicMaterial({ color: 0xbfe0ff, fog: false, transparent: true, opacity: 0 }));
+starTrail.position.z = -4.5;
+starGroup.add(starHead, starTrail);
+starGroup.visible = false;
+scene.add(starGroup);
+let starTimer = 5 + Math.random() * 8;
+let starTime = -1;
+const starStart = new THREE.Vector3();
+const starDir = new THREE.Vector3();
+
 // ---------- sky-lights accent ----------
 // ---------- animation ----------
 const clockEl = document.getElementById('clock');
@@ -713,6 +726,32 @@ function tick(now) {
     const s = Math.sin(p.userData.walkPhase);
     p.userData.legL.rotation.x = s * 0.5;
     p.userData.legR.rotation.x = -s * 0.5;
+  }
+
+  // shooting star
+  if (starTime < 0) {
+    starTimer -= dt;
+    if (starTimer <= 0 && dayness < 0.5) {
+      starTime = 0;
+      starStart.set(-45 + Math.random() * 70, 24 + Math.random() * 8, -25 + Math.random() * 45);
+      starDir.set(1, -0.32 - Math.random() * 0.28, (Math.random() - 0.5) * 0.7).normalize();
+      starGroup.position.copy(starStart);
+      starGroup.lookAt(starStart.clone().add(starDir));
+      starGroup.visible = true;
+    }
+  } else {
+    starTime += dt;
+    starGroup.position.copy(starStart).addScaledVector(starDir, starTime * 42);
+    const fade = Math.max(0, 1 - starTime / 1.2);
+    starHead.material.opacity = fade;
+    starTrail.material.opacity = fade * 0.7;
+    if (starTime >= 1.2) {
+      starTime = -1;
+      starGroup.visible = false;
+      starTimer = 7 + Math.random() * 9;
+      starHead.material.opacity = 0;
+      starTrail.material.opacity = 0;
+    }
   }
 
   // birds
