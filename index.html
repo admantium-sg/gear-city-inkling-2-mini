@@ -584,6 +584,28 @@ function launchFirework() {
   fireMat.opacity = 1;
 }
 
+// ---------- rising balloons ----------
+const balloons = [];
+function makeBalloon(color) {
+  const g = new THREE.Group();
+  const envelope = new THREE.Mesh(new THREE.SphereGeometry(1.35, 14, 12), new THREE.MeshStandardMaterial({ color, roughness: 0.5, emissive: color, emissiveIntensity: 0.18, fog: false, transparent: true }));
+  envelope.scale.set(1, 1.15, 1);
+  const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 1.0, 4), new THREE.MeshBasicMaterial({ color: 0x332211, fog: false, transparent: true }));
+  rope.position.y = -1.72;
+  const basket = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.42, 0.5), new THREE.MeshStandardMaterial({ color: 0x8a5a2c, roughness: 0.9, fog: false, transparent: true }));
+  basket.position.y = -2.35;
+  g.add(envelope, rope, basket);
+  g.userData = { envelope, rope, basket, speed: 0.9 + Math.random() * 0.5, phase: Math.random() * Math.PI * 2, x0: (Math.random() - 0.5) * 56, z0: (Math.random() - 0.5) * 56, y: 2 + Math.random() * 10 };
+  g.position.set(g.userData.x0, g.userData.y, g.userData.z0);
+  return g;
+}
+const balloonColors = [0xff5c6c, 0x4cc9f0, 0xffd166];
+for (let i = 0; i < 3; i++) {
+  const b = makeBalloon(balloonColors[i]);
+  balloons.push(b);
+  scene.add(b);
+}
+
 // ---------- sky-lights accent ----------
 // ---------- animation ----------
 const clockEl = document.getElementById('clock');
@@ -821,6 +843,23 @@ function tick(now) {
     b.userData.rw.rotation.x = -0.35 - flap;
     b.position.y = b.userData.y + Math.sin(t * 0.8 + b.userData.phase) * 0.8;
     b.position.z = b.userData.z;
+  }
+
+  // balloons
+  for (const b of balloons) {
+    b.position.y += dt * b.userData.speed;
+    b.position.x = b.userData.x0 + Math.sin(t * 0.35 + b.userData.phase) * 2.2;
+    b.position.z = b.userData.z0 + Math.cos(t * 0.3 + b.userData.phase) * 1.2;
+    const fade = Math.max(0, Math.min(1, 1 - (b.position.y - 22) / 9));
+    b.userData.envelope.material.opacity = fade;
+    b.userData.rope.material.opacity = fade;
+    b.userData.basket.material.opacity = fade;
+    if (b.position.y > 34) {
+      b.position.y = 1.5 + Math.random() * 4;
+      b.userData.x0 = (Math.random() - 0.5) * 56;
+      b.userData.z0 = (Math.random() - 0.5) * 56;
+      b.userData.speed = 0.9 + Math.random() * 0.5;
+    }
   }
 
   // clouds
