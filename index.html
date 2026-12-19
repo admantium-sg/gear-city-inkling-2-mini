@@ -428,6 +428,7 @@ for (let i = 0; i < 6; i++) {
 }
 
 // ---------- vehicles ----------
+const headlightMat = new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0, fog: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
 const vehicles = [];
 const carColors = [0xc94f4f, 0x4f7cc9, 0xd9c14a, 0x67b868];
 function makeVehicle(isBus, color) {
@@ -463,6 +464,13 @@ function makeVehicle(isBus, color) {
     new THREE.MeshBasicMaterial({ color: 0xfff3c4, transparent: true, opacity: 0.95, fog: false }));
   beam.position.set(0, 0.45, len / 2 + 0.02);
   g.add(beam);
+  // night headlight beams
+  const headGeo = new THREE.CylinderGeometry(0.42, 0.05, 2.2, 8, 1, true);
+  const beamL = new THREE.Mesh(headGeo, headlightMat);
+  beamL.position.set(-0.2, 0.42, len / 2 + 1.1); beamL.rotation.x = Math.PI / 2;
+  const beamR = new THREE.Mesh(headGeo, headlightMat);
+  beamR.position.set(0.2, 0.42, len / 2 + 1.1); beamR.rotation.x = Math.PI / 2;
+  g.add(beamL, beamR);
   g.userData = { wheels, wheelR, len };
   return g;
 }
@@ -887,6 +895,7 @@ function tick(now) {
   discoBall.material.emissiveIntensity = nightness * 1.0;
 
   // searchlight
+  headlightMat.opacity = nightness * 0.5;
   searchBeamMat.opacity = nightness * 0.34;
   searchBeams[0].rotation.y = t * 0.75;
   searchBeams[1].rotation.y = -t * 0.72 + 2.2;
