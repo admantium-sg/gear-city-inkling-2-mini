@@ -551,6 +551,39 @@ let starTime = -1;
 const starStart = new THREE.Vector3();
 const starDir = new THREE.Vector3();
 
+// ---------- fireworks ----------
+const fireMat = new THREE.PointsMaterial({ size: 0.55, color: 0xff7bd5, transparent: true, opacity: 0, fog: false, depthWrite: false, blending: THREE.AdditiveBlending });
+const fireN = 36;
+const firePos = new Float32Array(fireN * 3);
+const fireGeo = new THREE.BufferGeometry();
+fireGeo.setAttribute('position', new THREE.BufferAttribute(firePos, 3));
+const firePoints = new THREE.Points(fireGeo, fireMat);
+firePoints.visible = false;
+firePoints.frustumCulled = false;
+scene.add(firePoints);
+const fireVel = new Float32Array(fireN * 3);
+let fireTimer = 4 + Math.random() * 3;
+let fireTime = -1;
+const firePosAttr = fireGeo.getAttribute('position');
+function launchFirework() {
+  for (let i = 0; i < fireN; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const r = Math.random();
+    const sp = 7 + Math.random() * 5;
+    fireVel[i * 3] = Math.cos(theta) * sp * (0.4 + r * 0.6);
+    fireVel[i * 3 + 1] = (0.55 + Math.random() * 0.45) * sp;
+    fireVel[i * 3 + 2] = Math.sin(theta) * sp * (0.4 + r * 0.6);
+    firePos[i * 3] = 0;
+    firePos[i * 3 + 1] = 7.4;
+    firePos[i * 3 + 2] = 0;
+  }
+  firePosAttr.needsUpdate = true;
+  fireTime = 0;
+  firePoints.visible = true;
+  fireMat.color.setHSL(Math.random(), 0.9, 0.65);
+  fireMat.opacity = 1;
+}
+
 // ---------- sky-lights accent ----------
 // ---------- animation ----------
 const clockEl = document.getElementById('clock');
@@ -751,6 +784,27 @@ function tick(now) {
       starTimer = 7 + Math.random() * 9;
       starHead.material.opacity = 0;
       starTrail.material.opacity = 0;
+    }
+  }
+
+  // fireworks
+  if (fireTime < 0) {
+    fireTimer -= dt;
+    if (fireTimer <= 0 && dayness < 0.45) launchFirework();
+  } else {
+    fireTime += dt;
+    for (let i = 0; i < fireN; i++) {
+      fireVel[i * 3 + 1] -= 9 * dt;
+      firePos[i * 3] += fireVel[i * 3] * dt;
+      firePos[i * 3 + 1] += fireVel[i * 3 + 1] * dt;
+      firePos[i * 3 + 2] += fireVel[i * 3 + 2] * dt;
+    }
+    firePosAttr.needsUpdate = true;
+    fireMat.opacity = Math.max(0, 1 - fireTime / 1.4);
+    if (fireTime >= 1.4) {
+      fireTime = -1;
+      firePoints.visible = false;
+      fireTimer = 4 + Math.random() * 7;
     }
   }
 
