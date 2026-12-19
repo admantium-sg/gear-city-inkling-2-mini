@@ -606,6 +606,23 @@ for (let i = 0; i < 3; i++) {
   scene.add(b);
 }
 
+// ---------- disco ball + light beams ----------
+const discoGroup = new THREE.Group();
+const discoBall = new THREE.Mesh(new THREE.SphereGeometry(0.5, 18, 14), new THREE.MeshStandardMaterial({ color: 0xd6dbe8, metalness: 0.95, roughness: 0.12, emissive: 0x4433ff, emissiveIntensity: 0, fog: false }));
+discoGroup.add(discoBall);
+const beamMat = new THREE.MeshBasicMaterial({ color: 0xffe08a, transparent: true, opacity: 0, fog: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+for (let i = 0; i < 4; i++) {
+  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 1.9, 5.5, 10, 1, true), beamMat);
+  beam.position.y = -2.45;
+  const holder = new THREE.Group();
+  holder.rotation.y = (Math.PI / 2) * i + 0.4;
+  holder.rotation.x = 0.62;
+  holder.add(beam);
+  discoGroup.add(holder);
+}
+discoGroup.position.set(0, 5.35, 0);
+scene.add(discoGroup);
+
 // ---------- sky-lights accent ----------
 // ---------- animation ----------
 const clockEl = document.getElementById('clock');
@@ -844,6 +861,12 @@ function tick(now) {
     b.position.y = b.userData.y + Math.sin(t * 0.8 + b.userData.phase) * 0.8;
     b.position.z = b.userData.z;
   }
+
+  // disco
+  const nightness = 1 - dayness;
+  discoGroup.rotation.y = t * 1.4;
+  beamMat.opacity = nightness * 0.38;
+  discoBall.material.emissiveIntensity = nightness * 1.0;
 
   // balloons
   for (const b of balloons) {
