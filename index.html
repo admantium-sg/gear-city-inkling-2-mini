@@ -427,6 +427,13 @@ for (let i = 0; i < 6; i++) {
   city.add(lamp);
 }
 
+// flicker helper (per lamp)
+function flick(i, t) {
+  const n = Math.sin(t * 14.7 + i * 39.2) * Math.sin(t * 7.9 + i * 13.7) * Math.sin(t * 3.1 + i * 5.3);
+  const dip = Math.sin(t * 1.3 + i * 2.13) > 0.965 ? 0.2 : 1;
+  return (0.8 + 0.2 * n) * dip;
+}
+
 // ---------- vehicles ----------
 const headlightMat = new THREE.MeshBasicMaterial({ color: 0xffe9a8, transparent: true, opacity: 0, fog: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
 const vehicles = [];
@@ -893,6 +900,14 @@ function tick(now) {
   discoGroup.rotation.y = t * 1.4;
   beamMat.opacity = nightness * 0.38;
   discoBall.material.emissiveIntensity = nightness * 1.0;
+
+  // lamp flicker
+  for (let i = 0; i < bulbMats.length; i++) {
+    bulbMats[i].emissiveIntensity = (0.12 + night * 3.2) * flick(i, t);
+  }
+  for (let i = 0; i < lampLights.length; i++) {
+    lampLights[i].intensity = night * 14 * flick(i + 1, t);
+  }
 
   // searchlight
   headlightMat.opacity = nightness * 0.5;
