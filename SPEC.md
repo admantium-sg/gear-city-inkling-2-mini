@@ -160,4 +160,4 @@ implemented in its own PR, one at a time.
 17. ✅ **Ambient audio** — a toggle for a low gear rumble with occasional chimes.
 18. ✅ **Window flicker** — shop windows flicker randomly at night.
 19. ✅ **Moon craters** — cratered surface detail on the moon.
-20. **Twinkling stars** — star opacity/size gently pulsing at night.
+20. ✅ **Twinkling stars** — star opacity/size gently pulsing at night.
