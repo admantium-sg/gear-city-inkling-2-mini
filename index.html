@@ -481,6 +481,7 @@ for (let i = 0; i < roadGears.length; i++) {
   baseShops.push(shop);
 }
 winMats.push(liftShopA.userData.window, liftShopB.userData.window);
+const windowFlicks = winMats.map(() => ({ next: Math.random() * 6, until: 0 }));
 
 // lamps around the slab
 const lampMat = new THREE.MeshStandardMaterial({ color: 0x2e2e34, roughness: 0.6, metalness: 0.7 });
@@ -919,7 +920,19 @@ function tick(now) {
   stars.material.opacity = night * 0.95;
 
   // emissives
-  for (const w of winMats) w.emissiveIntensity = 0.12 + night * 2.6;
+  for (let i = 0; i < winMats.length; i++) {
+    const f = windowFlicks[i];
+    const base = 0.12 + night * 2.6;
+    let inten = base;
+    if (night > 0.25) {
+      if (t >= f.next) {
+        f.until = t + 0.35 + Math.random() * 0.5;
+        f.next = t + 3 + Math.random() * 9;
+      }
+      if (t < f.until) inten = base * (Math.random() > 0.55 ? 0.12 : 1.05);
+    }
+    winMats[i].emissiveIntensity = inten;
+  }
   club.userData.neon.material.opacity = 0.35 + night * 0.65;
   club.userData.glow.material.opacity = night * (0.75 + 0.2 * Math.sin(t * 3.1));
   for (const b of bulbMats) b.emissiveIntensity = 0.12 + night * 3.2;
