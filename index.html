@@ -343,6 +343,24 @@ const liftA = makeLift(9.6, 1.9);
 const liftB = makeLift(-9.6, 1.9);
 lifts.push(liftA, liftB);
 
+// ---------- lift LED chase lights ----------
+const ledDots = [];
+function addLedRing(platform) {
+  const n = 12;
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const dot = new THREE.Mesh(
+      new THREE.SphereGeometry(0.055, 8, 6),
+      new THREE.MeshBasicMaterial({ color: 0x55ffd0, fog: false })
+    );
+    dot.position.set(Math.cos(a) * 0.8, 0.13, Math.sin(a) * 0.68);
+    platform.add(dot);
+    ledDots.push({ mat: dot.material, i });
+  }
+}
+addLedRing(liftA.platform);
+addLedRing(liftB.platform);
+
 // shop on each lift (rides the platform)
 const flags = [];
 const flagColors = [0xff5c6c, 0xffd166, 0x4cc9f0, 0x7bd389, 0xb28bff, 0xff9a3c];
@@ -980,6 +998,12 @@ function tick(now) {
       arr[i * 3 + 2] = Math.sin(t * 6 + bx * 5 + f.phase) * 0.1 * k;
     }
     pos.needsUpdate = true;
+  }
+
+  // lift LED chase lights
+  for (const d of ledDots) {
+    const b = 0.25 + 0.75 * Math.max(0, Math.sin(t * 4 - d.i * 0.9));
+    d.mat.color.setRGB(0.33 * b, 1.0 * b, 0.8 * b);
   }
 
   // balloons
