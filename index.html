@@ -269,6 +269,35 @@ function glowTexture(color) {
 const club = makeClub();
 club.position.y = 2.7;
 towerGroup.add(club);
+
+// ---------- "GEAR CITY" neon sign on the tower ----------
+function neonTexture() {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 128;
+  const x = c.getContext('2d');
+  x.font = 'bold 76px "Arial Black", Arial, sans-serif';
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.shadowColor = '#ff2e88'; x.shadowBlur = 26;
+  x.fillStyle = '#ff5aa8'; x.fillText('GEAR CITY', 256, 66);
+  x.shadowBlur = 8;
+  x.fillStyle = '#ffe3f0'; x.fillText('GEAR CITY', 256, 66);
+  return new THREE.CanvasTexture(c);
+}
+const neonSign = new THREE.Group();
+const neonBack = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.62, 0.08), metal(0x151318, 0.6, 0.2));
+neonSign.add(neonBack);
+const neonFace = new THREE.Mesh(
+  new THREE.PlaneGeometry(2.25, 0.56),
+  new THREE.MeshBasicMaterial({ map: neonTexture(), transparent: true, opacity: 0.3, fog: false })
+);
+neonFace.position.z = 0.055; neonSign.add(neonFace);
+const neonGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+  map: glowTexture('#ff2e88'), transparent: true, blending: THREE.AdditiveBlending,
+  depthWrite: false, opacity: 0.0
+}));
+neonGlow.scale.set(3.2, 1.6, 1); neonGlow.position.z = 0.12;
+neonSign.add(neonGlow);
+neonSign.position.set(0, 4.18, 0);
+towerGroup.add(neonSign);
 const towerPeople = [];
 function makePerson(scale = 1, shirt = 0xcc5544) {
   const g = new THREE.Group();
@@ -1024,6 +1053,10 @@ function tick(now) {
     const s = on ? 1 : 0.15;
     b.mat.color.setRGB(b.base.r * s, b.base.g * s, b.base.b * s);
   }
+
+  // neon sign glows at night
+  neonFace.material.opacity = 0.3 + nightness * 0.7;
+  neonGlow.material.opacity = nightness * 0.5;
 
   // balloons
   for (const b of balloons) {
