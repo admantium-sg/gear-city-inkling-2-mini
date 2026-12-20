@@ -123,6 +123,25 @@ const sunMesh = new THREE.Mesh(new THREE.SphereGeometry(3.2, 24, 24), new THREE.
 const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(2.2, 24, 24), new THREE.MeshBasicMaterial({ color: 0xdfe8ff, fog: false, transparent: true }));
 scene.add(sunMesh); scene.add(moonMesh);
 
+// moon craters: small darker indentations on the moon surface
+const craterGroup = new THREE.Group();
+const CR_R = 2.2;
+for (let i = 0; i < 9; i++) {
+  const theta = Math.random() * Math.PI * 2;
+  const phi = Math.acos(Math.random() * 2 - 1);
+  const px = Math.sin(phi) * Math.cos(theta) * CR_R * 1.004;
+  const py = Math.cos(phi) * CR_R * 1.004;
+  const pz = Math.sin(phi) * Math.sin(theta) * CR_R * 1.004;
+  const crater = new THREE.Mesh(
+    new THREE.CircleGeometry(0.14 + Math.random() * 0.3, 12),
+    new THREE.MeshBasicMaterial({ color: 0xaab6cc, fog: false, transparent: true, opacity: 0.8, polygonOffset: true, polygonOffsetFactor: -1 })
+  );
+  crater.position.set(px, py, pz);
+  crater.lookAt(px * 2, py * 2, pz * 2);
+  craterGroup.add(crater);
+}
+moonMesh.add(craterGroup);
+
 // ---------- materials ----------
 function metal(color, roughness, metalness = 0.85) {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness });
