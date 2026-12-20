@@ -150,7 +150,7 @@ implemented in its own PR, one at a time.
 8. ✅ **Car headlights** — additive light cones at the front of every vehicle at
    night.
 9. ✅ **Lamp flicker** — street lamps flicker occasionally.
-10. **Chimney smoke** — a plume of smoke rising from the club chimney.
+10. ✅ **Chimney smoke** — a plume of smoke rising from the club chimney.
 11. **Waving shop flags** — small flags fluttering on every shop.
 12. **Lift LED chase lights** — dots chasing around the lift platform edges.
 13. **Blinking beacons** — aviation beacons blinking on the tower and lifts.

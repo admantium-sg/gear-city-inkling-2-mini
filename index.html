@@ -638,6 +638,35 @@ for (let i = 0; i < 4; i++) {
 discoGroup.position.set(0, 5.35, 0);
 scene.add(discoGroup);
 
+// ---------- chimney smoke ----------
+const chimney = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 0.95, 10), metal(0x241d18, 0.72, 0.4));
+chimney.position.set(-0.72, 1.42, 0); chimney.castShadow = true;
+club.add(chimney);
+function smokeTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(32, 32, 3, 32, 32, 31);
+  g.addColorStop(0, 'rgba(255,255,255,0.85)');
+  g.addColorStop(0.55, 'rgba(200,205,215,0.4)');
+  g.addColorStop(1, 'rgba(200,205,215,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+}
+const smokeTex = smokeTexture();
+const smokeGroup = new THREE.Group(); scene.add(smokeGroup);
+const smokePuffs = [];
+let smokeTimer = 0;
+function spawnSmoke() {
+  const wp = new THREE.Vector3();
+  chimney.getWorldPosition(wp);
+  const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex, color: 0xb9bfca, transparent: true, opacity: 0.5, depthWrite: false, fog: false }));
+  m.position.copy(wp); m.position.y += 0.55;
+  m.scale.setScalar(0.55);
+  smokeGroup.add(m);
+  smokePuffs.push({ s: m, life: 0 });
+}
+for (let i = 0; i < 3; i++) { spawnSmoke(); smokePuffs[i].life = i * 0.8; }
+
 // ---------- tower searchlight ----------
 const searchlightGroup = new THREE.Group();
 const searchHead = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.26, 0.55, 10), new THREE.MeshStandardMaterial({ color: 0x3a4156, roughness: 0.4, metalness: 0.8, fog: false }));
@@ -914,6 +943,19 @@ function tick(now) {
   searchBeamMat.opacity = nightness * 0.34;
   searchBeams[0].rotation.y = t * 0.75;
   searchBeams[1].rotation.y = -t * 0.72 + 2.2;
+
+  // chimney smoke
+  smokeTimer -= dt;
+  if (smokeTimer <= 0) { smokeTimer = 0.45; spawnSmoke(); }
+  for (let i = smokePuffs.length - 1; i >= 0; i--) {
+    const p = smokePuffs[i];
+    p.life += dt;
+    p.s.position.y += dt * 1.15;
+    p.s.position.x += dt * 0.4;
+    p.s.scale.setScalar(0.55 + p.life * 1.15);
+    p.s.material.opacity = 0.5 * Math.max(0, 1 - p.life / 2.6);
+    if (p.life >= 2.6) { smokeGroup.remove(p.s); p.s.material.dispose(); smokePuffs.splice(i, 1); }
+  }
 
   // balloons
   for (const b of balloons) {
