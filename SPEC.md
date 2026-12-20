@@ -153,7 +153,7 @@ implemented in its own PR, one at a time.
 10. ✅ **Chimney smoke** — a plume of smoke rising from the club chimney.
 11. ✅ **Waving shop flags** — small flags fluttering on every shop.
 12. ✅ **Lift LED chase lights** — dots chasing around the lift platform edges.
-13. **Blinking beacons** — aviation beacons blinking on the tower and lifts.
+13. ✅ **Blinking beacons** — aviation beacons blinking on the tower and lifts.
 14. **"GEAR CITY" neon sign** — a lit neon sign on the tower, visible at night.
 15. **FPS counter** — a small live FPS readout in the HUD.
 16. **Camera reset** — a button to snap the camera back to the default view.
