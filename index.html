@@ -25,6 +25,8 @@
     border-radius: 8px; padding: 4px 10px; cursor: pointer; font-size: 11px; letter-spacing: 0.5px;
   }
   #hud .btns button.on { background: #ffb35c; color: #1a1208; border-color: #ffb35c; font-weight: 600; }
+  #hud #reset { background: rgba(255,255,255,0.06); color: #cfd6e6; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; margin-top: 8px; }
+  #hud #reset:hover { background: rgba(255,255,255,0.12); }
   #hint { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.45); font-size: 11px; letter-spacing: 1px; z-index: 10; pointer-events: none; }
 </style>
 <script type="importmap">
@@ -44,6 +46,7 @@
     <button data-speed="4">4×</button>
     <button data-speed="16">16×</button>
   </div>
+  <button id="reset">⟲ Reset view</button>
 </div>
 <div id="hint">drag to orbit · scroll to zoom</div>
 <script type="module">
@@ -813,6 +816,11 @@ document.querySelectorAll('#hud .btns button').forEach(btn => {
     speedPaused = parseFloat(btn.dataset.speed);
     if (speedPaused === 0) speedPaused = 0;
   });
+});
+
+document.getElementById('reset').addEventListener('click', () => {
+  camTheta = 0.7; camPhi = 0.85; camDist = 26;
+  lastUser = performance.now();
 });
 
 const DAY_SECONDS = 120;
