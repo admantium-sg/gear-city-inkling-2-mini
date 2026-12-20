@@ -2,6 +2,13 @@
 
 This repo contains a singlepage HTML app, rendered with local AI.
 
+## ▶ Live demo
+
+[Open Gear City in your browser](https://admantium-sg.github.io/gear-city-inkling-2-mini/)
+
+No install, no build step — the page is self-contained (three.js is inlined), so you can also
+download `index.html` and open it locally with a double click.
+
 ![Gear City](gear_city.png)
 
 Inspiration: [Gear City Reddit](https://www.reddit.com/r/LocalLLaMA/comments/1yfl493/qwen435b_is_insane/)
