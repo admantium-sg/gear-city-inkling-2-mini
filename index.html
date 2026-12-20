@@ -936,7 +936,8 @@ function tick(now) {
   hemi.color.setHSL(0.6, 0.35, 0.62 + 0.12 * dayness);
   hemi.groundColor.setHSL(0.08, 0.25, 0.16 + 0.12 * dayness);
 
-  stars.material.opacity = night * 0.95;
+  starMat.size = 0.45 + 0.14 * Math.sin(t * 2.3);
+  stars.material.opacity = night * (0.7 + 0.25 * Math.sin(t * 1.6));
 
   // emissives
   for (let i = 0; i < winMats.length; i++) {
