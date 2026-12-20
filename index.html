@@ -18,6 +18,7 @@
   #hud h1 { font-size: 15px; letter-spacing: 2px; margin: 0 0 6px; color: #ffd9a0; font-weight: 600; }
   #clock { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
   #daynight { font-size: 11px; letter-spacing: 1.5px; color: #9fb0cc; text-transform: uppercase; margin: 2px 0 10px; }
+  #fps { font-size: 11px; letter-spacing: 1.5px; color: #6d7b99; font-variant-numeric: tabular-nums; margin: 0 0 6px; }
   #hud .btns { display: flex; gap: 6px; }
   #hud .btns button {
     background: rgba(255,255,255,0.06); color: #cfd6e6; border: 1px solid rgba(255,255,255,0.12);
@@ -36,6 +37,7 @@
   <h1>⚙ GEAR CITY</h1>
   <div id="clock">--:--</div>
   <div id="daynight">MORNING</div>
+  <div id="fps">-- FPS</div>
   <div class="btns">
     <button data-speed="0">❚❚</button>
     <button data-speed="1" class="on">1×</button>
@@ -760,11 +762,13 @@ scene.add(searchlightGroup);
 // ---------- sky-lights accent ----------
 // ---------- animation ----------
 const clockEl = document.getElementById('clock');
+const fpsEl = document.getElementById('fps');
 const daynightEl = document.getElementById('daynight');
 let timeOfDay = 0.32; // 0..1, 0=midnight, 0.5=noon
 let speedPaused = 1;
 let lastP = performance.now();
 let elapsed = 0;
+let fpsFrames = 0, lastFpsTime = performance.now();
 
 function smoothstep(x, a, b) {
   const t = Math.min(Math.max((x - a) / (b - a), 0), 1);
@@ -871,6 +875,14 @@ function tick(now) {
   clockEl.textContent = fmtClock(timeOfDay);
   daynightEl.textContent =
     sunEl < -0.18 ? 'NIGHT' : sunEl < 0.02 ? (timeOfDay < 0.5 ? 'SUNRISE' : 'DUSK') : sunEl < 0.5 ? (timeOfDay < 0.5 ? 'MORNING' : 'AFTERNOON') : 'MIDDAY';
+
+  // fps counter
+  fpsFrames++;
+  if (now - lastFpsTime >= 500) {
+    const fps = Math.round(fpsFrames * 1000 / (now - lastFpsTime));
+    fpsEl.textContent = fps + ' FPS';
+    fpsFrames = 0; lastFpsTime = now;
+  }
 
   // gears rotate
   const hubAngle = hub.omega * t;
