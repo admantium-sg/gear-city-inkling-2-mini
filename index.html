@@ -27,6 +27,8 @@
   #hud .btns button.on { background: #ffb35c; color: #1a1208; border-color: #ffb35c; font-weight: 600; }
   #hud #reset { background: rgba(255,255,255,0.06); color: #cfd6e6; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; margin-top: 8px; }
   #hud #reset:hover { background: rgba(255,255,255,0.12); }
+  #hud #audio { background: rgba(255,255,255,0.06); color: #cfd6e6; border: 1px solid rgba(255,255,255,0.12); border-radius: 8px; padding: 7px 12px; font: inherit; font-size: 12px; cursor: pointer; margin-top: 8px; }
+  #hud #audio:hover { background: rgba(255,255,255,0.12); }
   #hint { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,0.45); font-size: 11px; letter-spacing: 1px; z-index: 10; pointer-events: none; }
 </style>
 <script type="importmap">
@@ -47,6 +49,7 @@
     <button data-speed="16">16×</button>
   </div>
   <button id="reset">⟲ Reset view</button>
+  <button id="audio">🔇 Sound</button>
 </div>
 <div id="hint">drag to orbit · scroll to zoom</div>
 <script type="module">
@@ -823,6 +826,49 @@ document.getElementById('reset').addEventListener('click', () => {
   lastUser = performance.now();
 });
 
+// ambient audio: low gear rumble + occasional chimes
+let audioCtx = null, rumbleGain = null, audioOn = false, nextChime = 0;
+function initAudio() {
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  const len = audioCtx.sampleRate * 2;
+  const buffer = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+  const d = buffer.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  const src = audioCtx.createBufferSource(); src.buffer = buffer; src.loop = true;
+  const filter = audioCtx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 110;
+  rumbleGain = audioCtx.createGain(); rumbleGain.gain.value = 0.0;
+  src.connect(filter); filter.connect(rumbleGain); rumbleGain.connect(audioCtx.destination);
+  src.start();
+}
+function chime() {
+  const notes = [523.25, 659.25, 783.99, 1046.5];
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  osc.type = 'sine';
+  osc.frequency.value = notes[Math.floor(Math.random() * notes.length)];
+  const now = audioCtx.currentTime;
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.exponentialRampToValueAtTime(0.09, now + 0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+  osc.connect(g); g.connect(audioCtx.destination);
+  osc.start(now); osc.stop(now + 1.9);
+}
+document.getElementById('audio').addEventListener('click', () => {
+  const btn = document.getElementById('audio');
+  if (!audioOn) {
+    if (!audioCtx) initAudio();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    rumbleGain.gain.setTargetAtTime(0.5, audioCtx.currentTime, 0.4);
+    audioOn = true;
+    btn.textContent = '🔊 Sound';
+    nextChime = performance.now() + 1500;
+  } else {
+    rumbleGain.gain.setTargetAtTime(0.0, audioCtx.currentTime, 0.4);
+    audioOn = false;
+    btn.textContent = '🔇 Sound';
+  }
+});
+
 const DAY_SECONDS = 120;
 
 function tick(now) {
@@ -878,6 +924,12 @@ function tick(now) {
   club.userData.glow.material.opacity = night * (0.75 + 0.2 * Math.sin(t * 3.1));
   for (const b of bulbMats) b.emissiveIntensity = 0.12 + night * 3.2;
   for (const pl of lampLights) pl.intensity = night * 14;
+
+  // audio chimes
+  if (audioOn && now >= nextChime) {
+    chime();
+    nextChime = now + 4000 + Math.random() * 6000;
+  }
 
   // clock
   clockEl.textContent = fmtClock(timeOfDay);
