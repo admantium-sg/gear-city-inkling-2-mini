@@ -137,19 +137,19 @@ city looks like one consistent machine.
 Twenty more features that would make Gear City even more exciting. Each is
 implemented in its own PR, one at a time.
 
-1. **Drifting clouds** — low-poly cloud puffs drifting slowly across the sky,
+1. ✅ **Drifting clouds** — low-poly cloud puffs drifting slowly across the sky,
    tinted by the time of day.
-2. **Flocks of birds** — a small flock of birds flying across the sky, wings
+2. ✅ **Flocks of birds** — a small flock of birds flying across the sky, wings
    flapping.
-3. **Shooting star** — a rare, quick streak across the night sky.
-4. **Fireworks** — colorful bursts above the city at night.
-5. **Rising balloons** — colorful balloons floating up and drifting.
-6. **Disco ball** — a mirror-ball on the club with rotating light beams at
+3. ✅ **Shooting star** — a rare, quick streak across the night sky.
+4. ✅ **Fireworks** — colorful bursts above the city at night.
+5. ✅ **Rising balloons** — colorful balloons floating up and drifting.
+6. ✅ **Disco ball** — a mirror-ball on the club with rotating light beams at
    night.
-7. **Tower searchlight** — two sweeping beams from the tower mast at night.
-8. **Car headlights** — additive light cones at the front of every vehicle at
+7. ✅ **Tower searchlight** — two sweeping beams from the tower mast at night.
+8. ✅ **Car headlights** — additive light cones at the front of every vehicle at
    night.
-9. **Lamp flicker** — street lamps flicker occasionally.
+9. ✅ **Lamp flicker** — street lamps flicker occasionally.
 10. **Chimney smoke** — a plume of smoke rising from the club chimney.
 11. **Waving shop flags** — small flags fluttering on every shop.
 12. **Lift LED chase lights** — dots chasing around the lift platform edges.
