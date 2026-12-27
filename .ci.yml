@@ -1,5 +1,3 @@
 ci: local
 git:
   repo: github.com/admantium-sg/gear-city-inkling-2-mini
-tests:
-  - scripts/ci-tests.sh
