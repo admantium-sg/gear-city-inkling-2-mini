@@ -1,5 +1,5 @@
-ci-gate: local
+ci: local
 git:
   repo: github.com/admantium-sg/gear-city-inkling-2-mini
 tests:
-  - scripts/ci-gate.sh
+  - scripts/ci-tests.sh
